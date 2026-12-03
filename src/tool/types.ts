@@ -242,7 +242,8 @@ export function generateRobotsTxt(state: ToolState): string {
   for (const rule of state.rules) {
     const userAgent = resolveUserAgent(rule);
     // Skip fully empty custom rules that have no directives and no delay.
-    const hasContent = rule.directives.some((d) => d.path.trim() !== '') || rule.crawlDelay.trim() !== '';
+    const hasContent =
+      rule.directives.some((d) => d.path.trim() !== '') || rule.crawlDelay.trim() !== '';
     if (!hasContent) continue;
 
     lines.push(`User-agent: ${userAgent}`);
@@ -270,7 +271,10 @@ export function generateRobotsTxt(state: ToolState): string {
   }
 
   // If nothing was emitted at all, produce a valid minimal file.
-  const body = lines.join('\n').replace(/\n{3,}/g, '\n\n').trimEnd();
+  const body = lines
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trimEnd();
   if (!body) {
     return 'User-agent: *\nDisallow:\n';
   }
@@ -298,7 +302,12 @@ export function validateRobotsTxt(content: string): { valid: boolean; errors: st
     if (!validDirectives.includes(directive)) {
       errors.push(`Line ${i + 1}: Unknown directive "${directive}"`);
     }
-    if ((directive === 'allow' || directive === 'disallow') && value && value !== '*' && !value.startsWith('/')) {
+    if (
+      (directive === 'allow' || directive === 'disallow') &&
+      value &&
+      value !== '*' &&
+      !value.startsWith('/')
+    ) {
       errors.push(`Line ${i + 1}: Path must start with / or be *`);
     }
     if (directive === 'crawl-delay') {

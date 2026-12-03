@@ -141,7 +141,7 @@ export default function ToolClient() {
         onDownload={() => void handleDownload()}
       />
       <ImportExport
-        formats={["json"]}
+        formats={['json']}
         onExport={tool.handleExport}
         onImport={tool.importFromFile}
         isImporting={tool.isImporting}

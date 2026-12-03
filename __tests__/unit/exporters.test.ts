@@ -6,6 +6,7 @@ import {
   createCanvasExporter,
 } from '@/tool/exporters/utils';
 import pdfExporter from '@/tool/exporters/pdf';
+import jsonExporter from '@/tool/exporters/json';
 import type { ExportOptions } from '@itsjust/core';
 
 const toBlobMock = vi.fn();
@@ -670,6 +671,37 @@ describe('exporters', () => {
       expect(capturedHtml).toContain('Test paragraph');
 
       appendChildSpy.mockRestore();
+    });
+  });
+
+  describe('jsonExporter', () => {
+    it('exports serialized state as JSON with a sanitized filename', async () => {
+      const el = document.createElement('div');
+      const result = await jsonExporter.export(el, makeOptions({ format: 'json' }), () =>
+        JSON.stringify({ rules: [] })
+      );
+      expect(result.success).toBe(true);
+      expect(result.format).toBe('json');
+      expect(result.filename).toMatch(/\.json$/);
+      expect(result.data).toBe(JSON.stringify({ rules: [] }));
+    });
+
+    it('falls back to "{}" when no serializer is provided', async () => {
+      const el = document.createElement('div');
+      const result = await jsonExporter.export(el, makeOptions({ format: 'json' }));
+      expect(result.success).toBe(true);
+      expect(result.data).toBe('{}');
+    });
+
+    it('returns a failed result when the serializer throws', async () => {
+      const el = document.createElement('div');
+      const result = await jsonExporter.export(el, makeOptions({ format: 'json' }), () => {
+        throw new Error('boom');
+      });
+      expect(result.success).toBe(false);
+      expect(result.data).toBeNull();
+      expect(result.error).toBe('boom');
+      expect(result.format).toBe('json');
     });
   });
 });

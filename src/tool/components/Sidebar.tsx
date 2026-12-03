@@ -62,7 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onChange }) => {
             Wildcards: <code>/private/*</code>
           </li>
           <li>Order matters: first match wins</li>
-          <li>Test with Google's robots.txt tester</li>
+          <li>Test with Google&apos;s robots.txt tester</li>
         </ul>
       </div>
 

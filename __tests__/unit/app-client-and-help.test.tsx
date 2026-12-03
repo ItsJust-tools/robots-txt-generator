@@ -137,4 +137,31 @@ describe('app client and help page', () => {
 
     expect(mockToast).toHaveBeenCalled();
   });
+
+  it('loads valid state from a shared URL on mount', async () => {
+    const { compressToEncodedURIComponent } = await import('lz-string');
+    const payload = compressToEncodedURIComponent(
+      JSON.stringify({ rules: [], sitemaps: [], host: '' })
+    );
+    window.history.replaceState(
+      null,
+      '',
+      `http://localhost:3000/?state=${encodeURIComponent(payload)}`
+    );
+    mockToast.mockReset();
+    render(<ToolClient />);
+
+    await vi.waitFor(() =>
+      expect(mockToast).toHaveBeenCalledWith('Loaded state from shared URL', 'success')
+    );
+    expect(mockSetData).toHaveBeenCalled();
+  });
+
+  it('shows an error toast for an invalid shared URL on mount', () => {
+    window.history.replaceState(null, '', 'http://localhost:3000/?state=e30%3D');
+    mockToast.mockReset();
+    render(<ToolClient />);
+
+    expect(mockToast).toHaveBeenCalledWith('Invalid shared URL', 'error');
+  });
 });
