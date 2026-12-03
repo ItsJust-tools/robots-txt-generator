@@ -7,9 +7,6 @@ import {
   generateRobotsTxt,
   validateRobotsTxt,
   roundTrips,
-  createRule,
-  createDirective,
-  createSitemap,
   type ToolState,
   type UserAgentRule,
   type Directive,
@@ -19,7 +16,6 @@ import {
   USER_AGENTS,
 } from './types';
 
-/** Create a new rule with default directives. */
 export function createRule(userAgentType: UserAgentType = 'wildcard'): UserAgentRule {
   return {
     id: `rule-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 8)}`,
@@ -33,7 +29,6 @@ export function createRule(userAgentType: UserAgentType = 'wildcard'): UserAgent
   };
 }
 
-/** Create a new directive. */
 export function createDirective(type: DirectiveType = 'disallow'): Directive {
   return {
     id: `dir-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 8)}`,
@@ -42,7 +37,6 @@ export function createDirective(type: DirectiveType = 'disallow'): Directive {
   };
 }
 
-/** Create a new sitemap entry. */
 export function createSitemap(): SitemapEntry {
   return {
     id: `sitemap-${Date.now().toString(36)}-${Math.random().toString(36).substring(2, 8)}`,
@@ -69,12 +63,7 @@ export {
   generateRobotsTxt,
   validateRobotsTxt,
   roundTrips,
-  createRule,
-  createDirective,
-  createSitemap,
   USER_AGENTS,
-  type UserAgentType,
-  type DirectiveType,
 };
 export type {
   ToolState,

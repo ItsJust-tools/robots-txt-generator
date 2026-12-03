@@ -54,9 +54,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onChange }) => {
       <div>
         <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Tips</h3>
         <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-300">
-          <li>Use <code>/</code> to allow everything</li>
+          <li>
+            Use <code>/</code> to allow everything
+          </li>
           <li>Empty Disallow allows all</li>
-          <li>Wildcards: <code>/private/*</code></li>
+          <li>
+            Wildcards: <code>/private/*</code>
+          </li>
           <li>Order matters: first match wins</li>
           <li>Test with Google's robots.txt tester</li>
         </ul>
@@ -70,15 +74,14 @@ export const Sidebar: React.FC<SidebarProps> = ({ state, onChange }) => {
         <p className="text-xs text-gray-600 dark:text-gray-300">
           {state.sitemaps.length} sitemap{state.sitemaps.length === 1 ? '' : 's'}
         </p>
-        <p className="text-xs text-gray-600 dark:text-gray-300">
-          Host: {state.host || '(none)'}
-        </p>
+        <p className="text-xs text-gray-600 dark:text-gray-300">Host: {state.host || '(none)'}</p>
       </div>
 
       <div>
         <h3 className="mb-2 font-medium text-gray-900 dark:text-gray-100">Share & Export</h3>
         <p className="text-xs text-gray-600 dark:text-gray-300">
-          Use the toolbar buttons to copy the generated robots.txt to your clipboard or download it as a file. Share the URL to save this configuration.
+          Use the toolbar buttons to copy the generated robots.txt to your clipboard or download it
+          as a file. Share the URL to save this configuration.
         </p>
       </div>
     </div>

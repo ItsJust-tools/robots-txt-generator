@@ -6,12 +6,9 @@ import {
   validateRobotsTxt,
   deserializeState,
   serializeState,
-  createRule,
-  createDirective,
-  createSitemap,
   summaryText,
 } from '@/tool/types';
-import { robotsTxtTool, DEFAULT_STATE, roundTrips } from '@/tool/tool-definition';
+import { robotsTxtTool, DEFAULT_STATE, roundTrips, createRule, createDirective, createSitemap } from '@/tool/tool-definition';
 import type { ToolState } from '@/tool/types';
 
 describe('isValidUrl', () => {
@@ -76,18 +73,14 @@ describe('generateRobotsTxt', () => {
           id: '1',
           userAgentType: 'googlebot',
           customUserAgent: '',
-          directives: [
-            { id: '1', type: 'disallow', path: '/private/' },
-          ],
+          directives: [{ id: '1', type: 'disallow', path: '/private/' }],
           crawlDelay: '10',
         },
         {
           id: '2',
           userAgentType: 'bingbot',
           customUserAgent: '',
-          directives: [
-            { id: '2', type: 'disallow', path: '/admin/' },
-          ],
+          directives: [{ id: '2', type: 'disallow', path: '/admin/' }],
           crawlDelay: '',
         },
       ],
@@ -111,9 +104,7 @@ describe('generateRobotsTxt', () => {
           id: '1',
           userAgentType: 'custom',
           customUserAgent: 'MyBot/1.0',
-          directives: [
-            { id: '1', type: 'disallow', path: '/' },
-          ],
+          directives: [{ id: '1', type: 'disallow', path: '/' }],
           crawlDelay: '',
         },
       ],
@@ -187,50 +178,50 @@ describe('validateRobotsTxt', () => {
     const content = 'User-agent *\nDisallow: /';
     const result = validateRobotsTxt(content);
     expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.includes('Missing colon'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('Missing colon'))).toBe(true);
   });
 
   it('detects unknown directive', () => {
     const content = 'User-agent: *\nInvalid: /';
     const result = validateRobotsTxt(content);
     expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.includes('Unknown directive'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('Unknown directive'))).toBe(true);
   });
 
   it('detects invalid path format', () => {
     const content = 'User-agent: *\nDisallow: relative/path';
     const result = validateRobotsTxt(content);
     expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.includes('Path must start'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('Path must start'))).toBe(true);
   });
 
   it('detects invalid crawl-delay', () => {
     const content = 'User-agent: *\nCrawl-delay: abc';
     const result = validateRobotsTxt(content);
     expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.includes('Crawl-delay must be'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('Crawl-delay must be'))).toBe(true);
   });
 
   it('detects invalid sitemap URL', () => {
     const content = 'User-agent: *\nSitemap: not-a-url';
     const result = validateRobotsTxt(content);
     expect(result.valid).toBe(false);
-    expect(result.errors.some(e => e.includes('Sitemap must be'))).toBe(true);
+    expect(result.errors.some((e) => e.includes('Sitemap must be'))).toBe(true);
   });
 });
 
 describe('deserializeState', () => {
   it('parses valid state', () => {
     const input = {
-      rules: [{
-        id: '1',
-        userAgentType: 'googlebot',
-        customUserAgent: '',
-        directives: [
-          { id: '1', type: 'disallow', path: '/private/' },
-        ],
-        crawlDelay: '5',
-      }],
+      rules: [
+        {
+          id: '1',
+          userAgentType: 'googlebot',
+          customUserAgent: '',
+          directives: [{ id: '1', type: 'disallow', path: '/private/' }],
+          crawlDelay: '5',
+        },
+      ],
       sitemaps: [{ id: '1', url: 'https://example.com/sitemap.xml' }],
       host: 'example.com',
     };
@@ -256,10 +247,12 @@ describe('deserializeState', () => {
 
   it('repairs invalid directive type', () => {
     const result = deserializeState({
-      rules: [{
-        userAgentType: 'wildcard',
-        directives: [{ type: 'invalid', path: '/' }],
-      }],
+      rules: [
+        {
+          userAgentType: 'wildcard',
+          directives: [{ type: 'invalid', path: '/' }],
+        },
+      ],
     });
     expect(result.success).toBe(true);
     if (result.success) {
@@ -269,14 +262,16 @@ describe('deserializeState', () => {
 
   it('filters empty directives', () => {
     const result = deserializeState({
-      rules: [{
-        userAgentType: 'wildcard',
-        directives: [
-          { type: 'disallow', path: '/valid/' },
-          { type: 'allow', path: '' },
-          { type: 'disallow', path: '   ' },
-        ],
-      }],
+      rules: [
+        {
+          userAgentType: 'wildcard',
+          directives: [
+            { type: 'disallow', path: '/valid/' },
+            { type: 'allow', path: '' },
+            { type: 'disallow', path: '   ' },
+          ],
+        },
+      ],
     });
     expect(result.success).toBe(true);
     if (result.success) {
@@ -287,11 +282,7 @@ describe('deserializeState', () => {
 
   it('filters empty sitemaps', () => {
     const result = deserializeState({
-      sitemaps: [
-        { url: 'https://example.com/sitemap.xml' },
-        { url: '' },
-        { url: '   ' },
-      ],
+      sitemaps: [{ url: 'https://example.com/sitemap.xml' }, { url: '' }, { url: '   ' }],
     });
     expect(result.success).toBe(true);
     if (result.success) {
@@ -362,15 +353,11 @@ describe('roundTrips', () => {
           id: '2',
           userAgentType: 'custom',
           customUserAgent: 'MyBot/1.0',
-          directives: [
-            { id: '3', type: 'disallow', path: '/' },
-          ],
+          directives: [{ id: '3', type: 'disallow', path: '/' }],
           crawlDelay: '',
         },
       ],
-      sitemaps: [
-        { id: '1', url: 'https://example.com/sitemap.xml' },
-      ],
+      sitemaps: [{ id: '1', url: 'https://example.com/sitemap.xml' }],
       host: 'example.com',
     };
     expect(roundTrips(state)).toBe(true);
@@ -449,7 +436,13 @@ describe('summaryText', () => {
     const state: ToolState = {
       rules: [
         { id: '1', userAgentType: 'wildcard', customUserAgent: '', directives: [], crawlDelay: '' },
-        { id: '2', userAgentType: 'googlebot', customUserAgent: '', directives: [], crawlDelay: '' },
+        {
+          id: '2',
+          userAgentType: 'googlebot',
+          customUserAgent: '',
+          directives: [],
+          crawlDelay: '',
+        },
       ],
       sitemaps: [{ id: '1', url: 'https://example.com/sitemap.xml' }],
       host: 'example.com',
@@ -462,7 +455,9 @@ describe('summaryText', () => {
 
   it('handles empty state', () => {
     const state: ToolState = {
-      rules: [{ id: '1', userAgentType: 'wildcard', customUserAgent: '', directives: [], crawlDelay: '' }],
+      rules: [
+        { id: '1', userAgentType: 'wildcard', customUserAgent: '', directives: [], crawlDelay: '' },
+      ],
       sitemaps: [],
       host: '',
     };

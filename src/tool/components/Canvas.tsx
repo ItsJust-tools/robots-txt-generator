@@ -69,12 +69,17 @@ function RuleEditor({
   const updateRule = (patch: Partial<UserAgentRule>) => onUpdate({ ...rule, ...patch });
 
   const updateDirective = (di: number, patch: Partial<Directive>) => {
-    const nextDirectives = rule.directives.map((d: Directive, i: number) => (i === di ? { ...d, ...patch } : d));
+    const nextDirectives = rule.directives.map((d: Directive, i: number) =>
+      i === di ? { ...d, ...patch } : d
+    );
     onUpdate({ ...rule, directives: nextDirectives });
   };
 
   const removeDirective = (di: number) => {
-    onUpdate({ ...rule, directives: rule.directives.filter((_: Directive, i: number) => i !== di) });
+    onUpdate({
+      ...rule,
+      directives: rule.directives.filter((_: Directive, i: number) => i !== di),
+    });
   };
 
   return (
@@ -129,7 +134,9 @@ function RuleEditor({
             className={inputClass}
             placeholder="e.g. 10"
             value={rule.crawlDelay}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateRule({ crawlDelay: e.target.value })}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              updateRule({ crawlDelay: e.target.value })
+            }
             data-testid={`rule-${index}-crawl-delay`}
           />
         </label>
@@ -142,7 +149,9 @@ function RuleEditor({
               className={inputClass}
               placeholder="e.g. Slurp, DuckDuckBot"
               value={rule.customUserAgent}
-              onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateRule({ customUserAgent: e.target.value })}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                updateRule({ customUserAgent: e.target.value })
+              }
               data-testid={`rule-${index}-custom-agent`}
             />
           </label>
@@ -155,7 +164,9 @@ function RuleEditor({
             Directives
           </span>
           <ActionButton
-            onClick={() => onUpdate({ ...rule, directives: [...rule.directives, createDirective('disallow')] })}
+            onClick={() =>
+              onUpdate({ ...rule, directives: [...rule.directives, createDirective('disallow')] })
+            }
             testid={`rule-${index}-add-directive`}
           >
             ➕ Add directive
@@ -171,7 +182,9 @@ function RuleEditor({
               <select
                 className="rounded-md border border-gray-300 bg-white px-2 py-1.5 text-xs text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
                 value={directive.type}
-                onChange={(e: React.ChangeEvent<HTMLSelectElement>) => updateDirective(di, { type: e.target.value as DirectiveType })}
+                onChange={(e: React.ChangeEvent<HTMLSelectElement>) =>
+                  updateDirective(di, { type: e.target.value as DirectiveType })
+                }
                 data-testid={`rule-${index}-directive-type-${di}`}
               >
                 <option value="allow">Allow</option>
@@ -182,7 +195,9 @@ function RuleEditor({
                 className="flex-1 rounded-md border border-gray-300 bg-white px-2 py-1.5 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
                 placeholder="/path or *"
                 value={directive.path}
-                onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateDirective(di, { path: e.target.value })}
+                onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                  updateDirective(di, { path: e.target.value })
+                }
                 data-testid={`rule-${index}-directive-path-${di}`}
               />
               <button
@@ -221,7 +236,9 @@ function SitemapEditor({
         className="flex-1 rounded-md border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-100"
         placeholder="https://example.com/sitemap.xml"
         value={sitemap.url}
-        onChange={(e: React.ChangeEvent<HTMLInputElement>) => onUpdate({ ...sitemap, url: e.target.value })}
+        onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+          onUpdate({ ...sitemap, url: e.target.value })
+        }
         data-testid={`sitemap-${index}-url`}
       />
       {sitemap.url.trim() !== '' ? (
@@ -264,10 +281,14 @@ export const Canvas: React.FC<CanvasProps> = ({ state, onChange }) => {
     updateState({ ...state, rules });
   };
 
-  const addSitemap = () => updateState({ ...state, sitemaps: [...state.sitemaps, createSitemap()] });
+  const addSitemap = () =>
+    updateState({ ...state, sitemaps: [...state.sitemaps, createSitemap()] });
 
   const removeSitemap = (index: number) => {
-    updateState({ ...state, sitemaps: state.sitemaps.filter((_: SitemapEntry, i: number) => i !== index) });
+    updateState({
+      ...state,
+      sitemaps: state.sitemaps.filter((_: SitemapEntry, i: number) => i !== index),
+    });
   };
 
   const updateSitemapAt = (index: number, next: SitemapEntry) => {
@@ -337,7 +358,9 @@ export const Canvas: React.FC<CanvasProps> = ({ state, onChange }) => {
             className={inputClass}
             placeholder="example.com"
             value={state.host}
-            onChange={(e: React.ChangeEvent<HTMLInputElement>) => updateState({ ...state, host: e.target.value })}
+            onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+              updateState({ ...state, host: e.target.value })
+            }
             data-testid="input-host"
           />
         </label>
@@ -368,7 +391,10 @@ export const Canvas: React.FC<CanvasProps> = ({ state, onChange }) => {
           {robotsTxt}
         </pre>
         {validation.valid ? (
-          <p className="mt-2 text-[10px] font-medium text-green-600 dark:text-green-400" data-testid="preview-valid">
+          <p
+            className="mt-2 text-[10px] font-medium text-green-600 dark:text-green-400"
+            data-testid="preview-valid"
+          >
             ✓ Valid robots.txt
           </p>
         ) : (

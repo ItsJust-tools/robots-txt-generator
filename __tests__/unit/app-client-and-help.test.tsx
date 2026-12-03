@@ -76,7 +76,9 @@ vi.mock('@/tool', () => ({
     theme: { brand: 'Robots.txt Generator' },
   },
   templateBaseVersion: '1.1.0',
-  Canvas: ({ state }: { state: Record<string, unknown> }) => <div>canvas:{String(state.rules?.[0]?.userAgentType || 'wildcard')}</div>,
+  Canvas: ({ state }: { state: Record<string, unknown> }) => (
+    <div>canvas:{String(state.rules?.[0]?.userAgentType || 'wildcard')}</div>
+  ),
   Toolbar: () => <div>toolbar</div>,
   Sidebar: () => <div>sidebar</div>,
   summaryText: () => 'summary',

@@ -96,26 +96,30 @@ describe('app and seo', () => {
     expect(robotsTxtTool.name).toBe(toolConfig.name);
     expect(
       robotsTxtTool.deserialize({
-        rules: [{
-          id: '1',
-          userAgentType: 'googlebot',
-          customUserAgent: '',
-          directives: [{ id: '1', type: 'disallow', path: '/private/' }],
-          crawlDelay: '10',
-        }],
+        rules: [
+          {
+            id: '1',
+            userAgentType: 'googlebot',
+            customUserAgent: '',
+            directives: [{ id: '1', type: 'disallow', path: '/private/' }],
+            crawlDelay: '10',
+          },
+        ],
         sitemaps: [],
         host: 'example.com',
       })
     ).toEqual({
       success: true,
       data: {
-        rules: [{
-          id: '1',
-          userAgentType: 'googlebot',
-          customUserAgent: '',
-          directives: [{ id: '1', type: 'disallow', path: '/private/' }],
-          crawlDelay: '10',
-        }],
+        rules: [
+          {
+            id: '1',
+            userAgentType: 'googlebot',
+            customUserAgent: '',
+            directives: [{ id: '1', type: 'disallow', path: '/private/' }],
+            crawlDelay: '10',
+          },
+        ],
         sitemaps: [],
         host: 'example.com',
       },
@@ -125,12 +129,9 @@ describe('app and seo', () => {
     if (repaired.success) {
       expect(repaired.data.rules).toHaveLength(1);
     }
-    expect(
-      robotsTxtTool.serialize({ ...BASE_DEFAULT_STATE })
-    ).toContain('"rules"');
+    expect(robotsTxtTool.serialize({ ...BASE_DEFAULT_STATE })).toContain('"rules"');
     const exporters =
-      (robotsTxtTool as { exporters?: Array<{ loader: ExporterLoader }> }).exporters ??
-      [];
+      (robotsTxtTool as { exporters?: Array<{ loader: ExporterLoader }> }).exporters ?? [];
     expect(exporters.length).toBeGreaterThan(0);
     const first = exporters[0];
     expect(first).toBeDefined();
@@ -149,10 +150,7 @@ describe('app and seo', () => {
           onCopy={() => {}}
         />
         <Sidebar state={{ ...BASE_DEFAULT_STATE }} onChange={() => {}} />
-        <Canvas
-          state={{ ...BASE_DEFAULT_STATE }}
-          onChange={() => {}}
-        />
+        <Canvas state={{ ...BASE_DEFAULT_STATE }} onChange={() => {}} />
       </>
     );
 

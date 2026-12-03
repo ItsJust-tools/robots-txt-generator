@@ -10,7 +10,15 @@ import {
 } from 'react';
 import { ToolShell, useTool, ImportExport } from '@itsjust/core';
 import { compressToEncodedURIComponent, decompressFromEncodedURIComponent } from 'lz-string';
-import { toolConfig, templateBaseVersion, Canvas, Toolbar, Sidebar, generateRobotsTxt, DEFAULT_STATE } from '@/tool';
+import {
+  toolConfig,
+  templateBaseVersion,
+  Canvas,
+  Toolbar,
+  Sidebar,
+  generateRobotsTxt,
+  DEFAULT_STATE,
+} from '@/tool';
 import { robotsTxtTool } from '@/tool/tool-definition';
 import type { ToolState } from '@/tool/types';
 
@@ -133,7 +141,7 @@ export default function ToolClient() {
         onDownload={() => void handleDownload()}
       />
       <ImportExport
-        formats={['txt', 'json']}
+        formats={["json"]}
         onExport={tool.handleExport}
         onImport={tool.importFromFile}
         isImporting={tool.isImporting}
@@ -147,10 +155,7 @@ export default function ToolClient() {
 
   const canvasContent = (
     <div ref={canvasRef}>
-      <Canvas
-        state={state}
-        onChange={(next) => setToolData(() => next)}
-      />
+      <Canvas state={state} onChange={(next) => setToolData(() => next)} />
     </div>
   );
 
