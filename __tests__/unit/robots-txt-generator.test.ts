@@ -8,7 +8,14 @@ import {
   serializeState,
   summaryText,
 } from '@/tool/types';
-import { robotsTxtTool, DEFAULT_STATE, roundTrips, createRule, createDirective, createSitemap } from '@/tool/tool-definition';
+import {
+  robotsTxtTool,
+  DEFAULT_STATE,
+  roundTrips,
+  createRule,
+  createDirective,
+  createSitemap,
+} from '@/tool/tool-definition';
 import type { ToolState } from '@/tool/types';
 
 describe('isValidUrl', () => {
@@ -229,7 +236,7 @@ describe('deserializeState', () => {
     expect(result.success).toBe(true);
     if (result.success) {
       expect(result.data.rules).toHaveLength(1);
-      expect(result.data.rules[0].userAgentType).toBe('googlebot');
+      expect(result.data.rules[0]!.userAgentType).toBe('googlebot');
       expect(result.data.sitemaps).toHaveLength(1);
       expect(result.data.host).toBe('example.com');
     }
@@ -241,7 +248,7 @@ describe('deserializeState', () => {
     });
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.data.rules[0].userAgentType).toBe('wildcard');
+      expect(result.data.rules[0]!.userAgentType).toBe('wildcard');
     }
   });
 
@@ -256,7 +263,7 @@ describe('deserializeState', () => {
     });
     expect(result.success).toBe(true);
     if (result.success) {
-      expect(result.data.rules[0].directives[0].type).toBe('disallow');
+      expect(result.data.rules[0]!.directives[0]!.type).toBe('disallow');
     }
   });
 
@@ -276,7 +283,7 @@ describe('deserializeState', () => {
     expect(result.success).toBe(true);
     if (result.success) {
       // Empty paths are kept in state but filtered during generation
-      expect(result.data.rules[0].directives).toHaveLength(3);
+      expect(result.data.rules[0]!.directives).toHaveLength(3);
     }
   });
 

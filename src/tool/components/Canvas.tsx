@@ -302,7 +302,7 @@ export const Canvas: React.FC<CanvasProps> = ({ state, onChange }) => {
   return (
     <div className="h-full space-y-6 overflow-y-auto p-4" data-testid="robots-canvas">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">User-agent rules</h2>
+        <h2 className="text-lg font-bold text-gray-900 dark:text-gray-100">User-agent Rules</h2>
         <ActionButton onClick={addRule} testid="btn-add-rule" variant="primary">
           ➕ Add rule
         </ActionButton>
@@ -374,7 +374,9 @@ export const Canvas: React.FC<CanvasProps> = ({ state, onChange }) => {
         data-testid="preview-section"
       >
         <div className="mb-3 flex items-center justify-between">
-          <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">Live preview</h3>
+          <h3 className="text-sm font-semibold text-gray-900 dark:text-gray-100">
+            Generated robots.txt
+          </h3>
           <ActionButton
             onClick={() => {
               void navigator.clipboard?.writeText(robotsTxt);
