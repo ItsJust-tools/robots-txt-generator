@@ -1,5 +1,20 @@
 import '@testing-library/jest-dom/vitest';
 
+// jsdom >= 31 implements URL.createObjectURL/revokeObjectURL against its own
+// Blob internals, but vitest exposes Node's Blob to test code, so the calls
+// throw on a missing internal buffer. Unconditionally stub both: under vitest
+// the methods exist (jsdom's own) yet still throw, so a typeof guard would keep the bug.
+Object.defineProperty(URL, 'createObjectURL', {
+  value: () => 'blob:mock-object-url',
+  writable: true,
+  configurable: true,
+});
+Object.defineProperty(URL, 'revokeObjectURL', {
+  value: () => {},
+  writable: true,
+  configurable: true,
+});
+
 // Prevent jsdom navigation errors from anchor clicks in export tests
 const originalClick = HTMLAnchorElement.prototype.click;
 HTMLAnchorElement.prototype.click = function click(this: HTMLAnchorElement) {
